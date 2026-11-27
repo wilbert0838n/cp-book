@@ -22,16 +22,13 @@ Set \(y = p - x\). Then \(1 \le y \le x\) and \(x + y = p\) is prime.
 
 Since \(p\) is prime and \(p > x\), \(p\) does not divide \(x\), so \(\gcd(p, x) = 1\). Every prime in \((x, 2x]\) gives a valid \(y\). See [gcd(a + b, a) = gcd(b, a)](gcd-shift.md).
 
-## Variant 1: smallest such prime (next prime)
+## Finding y
 
-Walk **up** from \(x + 1\) and stop at the first prime.
-
-## Variant 2: largest such prime
-
-Walk **down** from \(2x\) and stop at the first prime. Bertrand guarantees you hit one before reaching \(x\).
+- **Smallest y:** walk up from \(x + 1\) and stop at the first prime.
+- **Largest y:** walk down from \(2x\) and stop at the first prime. Bertrand guarantees you hit one before reaching \(x\).
 
 !!! note "Edge case"
-    \(2x\) is even, so for \(x \ge 2\) the answer is at most \(2x - 1\). Only \(x = 1\) gives \(p = 2 = 2x\).
+    \(2x\) is even, so for \(x \ge 2\) the largest prime is at most \(2x - 1\). Only \(x = 1\) gives \(p = 2 = 2x\).
 
 ## Complexity
 
