@@ -17,3 +17,10 @@ mkdocs serve
 Every push to `main` builds the site and publishes it to the `gh-pages` branch through `.github/workflows/deploy.yml`.
 
 See [docs/contributing.md](docs/contributing.md) for the entry template.
+
+## License
+
+- Text: [CC BY-SA 4.0](LICENSE)
+- Code snippets: [MIT](LICENSE-CODE)
+
+Use the code freely in contests and your own templates. If you reuse the explanations, credit this book and keep them under CC BY-SA.
