@@ -457,21 +457,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#variant-1-smallest-such-prime-next-prime" class="md-nav__link">
+  <a href="#finding-y" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Variant 1: smallest such prime (next prime)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#variant-2-largest-such-prime" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variant 2: largest such prime
+        Finding y
       
     </span>
   </a>
@@ -746,21 +735,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#variant-1-smallest-such-prime-next-prime" class="md-nav__link">
+  <a href="#finding-y" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Variant 1: smallest such prime (next prime)
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#variant-2-largest-such-prime" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Variant 2: largest such prime
+        Finding y
       
     </span>
   </a>
@@ -839,13 +817,14 @@ x &lt; p \le 2x.
 \gcd(y, x) = \gcd(x + y, x) = \gcd(p, x).
 \]</div>
 <p>Since <span class="arithmatex">\(p\)</span> is prime and <span class="arithmatex">\(p &gt; x\)</span>, <span class="arithmatex">\(p\)</span> does not divide <span class="arithmatex">\(x\)</span>, so <span class="arithmatex">\(\gcd(p, x) = 1\)</span>. Every prime in <span class="arithmatex">\((x, 2x]\)</span> gives a valid <span class="arithmatex">\(y\)</span>. See <a href="../gcd-shift/">gcd(a + b, a) = gcd(b, a)</a>.</p>
-<h2 id="variant-1-smallest-such-prime-next-prime">Variant 1: smallest such prime (next prime)<a class="headerlink" href="#variant-1-smallest-such-prime-next-prime" title="Permanent link">&para;</a></h2>
-<p>Walk <strong>up</strong> from <span class="arithmatex">\(x + 1\)</span> and stop at the first prime.</p>
-<h2 id="variant-2-largest-such-prime">Variant 2: largest such prime<a class="headerlink" href="#variant-2-largest-such-prime" title="Permanent link">&para;</a></h2>
-<p>Walk <strong>down</strong> from <span class="arithmatex">\(2x\)</span> and stop at the first prime. Bertrand guarantees you hit one before reaching <span class="arithmatex">\(x\)</span>.</p>
+<h2 id="finding-y">Finding y<a class="headerlink" href="#finding-y" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Smallest y:</strong> walk up from <span class="arithmatex">\(x + 1\)</span> and stop at the first prime.</li>
+<li><strong>Largest y:</strong> walk down from <span class="arithmatex">\(2x\)</span> and stop at the first prime. Bertrand guarantees you hit one before reaching <span class="arithmatex">\(x\)</span>.</li>
+</ul>
 <div class="admonition note">
 <p class="admonition-title">Edge case</p>
-<p><span class="arithmatex">\(2x\)</span> is even, so for <span class="arithmatex">\(x \ge 2\)</span> the answer is at most <span class="arithmatex">\(2x - 1\)</span>. Only <span class="arithmatex">\(x = 1\)</span> gives <span class="arithmatex">\(p = 2 = 2x\)</span>.</p>
+<p><span class="arithmatex">\(2x\)</span> is even, so for <span class="arithmatex">\(x \ge 2\)</span> the largest prime is at most <span class="arithmatex">\(2x - 1\)</span>. Only <span class="arithmatex">\(x = 1\)</span> gives <span class="arithmatex">\(p = 2 = 2x\)</span>.</p>
 </div>
 <h2 id="complexity">Complexity<a class="headerlink" href="#complexity" title="Permanent link">&para;</a></h2>
 <p>Prime gaps are small in practice (at most a few hundred for numbers up to <span class="arithmatex">\(10^9\)</span>), so either walk tests only a few hundred candidates.</p>
