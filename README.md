@@ -2,7 +2,7 @@
 
 Ideas, tricks and observations for competitive programming, organised by topic. Published as a website with MkDocs Material.
 
-- **Read online:** https://YOUR-USERNAME.github.io/cp-book/
+- **Read online:** https://wilbert0838n.github.io/cp-book/
 - **Read offline:** every page is Markdown in [`docs/`](docs/)
 
 ## Run locally

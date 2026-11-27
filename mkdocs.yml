@@ -3,8 +3,8 @@ site_description: Ideas, tricks and observations for competitive programming, or
 site_author: Wilbert Rohan Nadar
 copyright: Text CC BY-SA 4.0, code MIT. © 2026 Wilbert Rohan Nadar
 # Change this to your GitHub Pages URL after the first deploy
-site_url: https://YOUR-USERNAME.github.io/cp-book/
-repo_url: https://github.com/YOUR-USERNAME/cp-book
+site_url: https://wilbert0838n.github.io/cp-book/
+repo_url: https://github.com/wilbert0838n/cp-book
 repo_name: cp-book
 edit_uri: edit/main/docs/
 
