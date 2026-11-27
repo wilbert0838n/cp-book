@@ -43,28 +43,75 @@ Prime gaps are small in practice (at most a few hundred for numbers up to \(10^9
 
 ## Implementation
 
+Prints the smallest and the largest valid \(y\) for each test case.
+
 ```cpp
-bool isPrime(long long n) {
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+bool isPrime(ll n) {
     if (n < 2) return false;
-    for (long long d = 2; d * d <= n; d++)
+    for (ll d = 2; d * d <= n; d++)
         if (n % d == 0) return false;
     return true;
 }
 
-// smallest y in [1, x] with x + y prime
-long long minY(long long x) {
-    for (long long p = x + 1; p <= 2 * x; p++)
-        if (isPrime(p)) return p - x;
-    return -1; // unreachable by Bertrand
+void solve() {
+    ll x;
+    cin >> x;
+
+    ll lo = x + 1;
+    while (!isPrime(lo)) lo++;   // smallest prime > x
+
+    ll hi = 2 * x;
+    while (!isPrime(hi)) hi--;   // largest prime <= 2x
+
+    cout << lo - x << ' ' << hi - x << '\n';
 }
 
-// largest y in [1, x] with x + y prime
-long long maxY(long long x) {
-    for (long long p = 2 * x; p > x; p--)
-        if (isPrime(p)) return p - x;
-    return -1; // unreachable by Bertrand
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) solve();
 }
 ```
+
+??? tip "Large x (up to 1e18): swap in deterministic Miller-Rabin"
+    ```cpp
+    ll power(ll a, ll e, ll m) {
+        ll r = 1;
+        a %= m;
+        for (; e; e >>= 1, a = (__int128)a * a % m)
+            if (e & 1) r = (__int128)r * a % m;
+        return r;
+    }
+
+    bool isPrime(ll n) {
+        if (n < 2) return false;
+        for (ll p : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37})
+            if (n % p == 0) return n == p;
+
+        ll d = n - 1;
+        int s = 0;
+        while (d % 2 == 0) d /= 2, s++;
+
+        for (ll a : {2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37}) {
+            ll x = power(a, d, n);
+            if (x == 1 || x == n - 1) continue;
+            bool composite = true;
+            for (int i = 1; i < s && composite; i++) {
+                x = (__int128)x * x % n;
+                if (x == n - 1) composite = false;
+            }
+            if (composite) return false;
+        }
+        return true;
+    }
+    ```
 
 ## Problems
 

@@ -16,14 +16,53 @@ v.assign({7, 8, 9});           // {7, 8, 9}         initializer list
 
 ## Why it is useful in CP
 
-Resetting arrays between test cases:
+Resetting arrays between test cases, shown here with a BFS on a fresh graph each test:
 
 ```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int INF = 1e9;
+vector<vector<int>> adj;
 vector<int> dist;
-int t; cin >> t;
-while (t--) {
-    int n; cin >> n;
-    dist.assign(n + 1, INF);   // fresh array of size n + 1, all INF
+
+void solve() {
+    int n, m;
+    cin >> n >> m;
+
+    adj.assign(n + 1, {});        // clear graph
+    dist.assign(n + 1, INF);      // reset distances
+
+    for (int i = 0; i < m; i++) {
+        int u, v;
+        cin >> u >> v;
+        adj[u].push_back(v);
+        adj[v].push_back(u);
+    }
+
+    queue<int> q;
+    dist[1] = 0;
+    q.push(1);
+    while (!q.empty()) {
+        int u = q.front(); q.pop();
+        for (int v : adj[u])
+            if (dist[v] == INF) {
+                dist[v] = dist[u] + 1;
+                q.push(v);
+            }
+    }
+
+    for (int i = 1; i <= n; i++)
+        cout << (dist[i] == INF ? -1 : dist[i]) << " \n"[i == n];
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int t;
+    cin >> t;
+    while (t--) solve();
 }
 ```
 

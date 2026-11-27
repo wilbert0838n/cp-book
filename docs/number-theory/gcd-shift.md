@@ -26,11 +26,32 @@ Any \(d\) dividing both \(a\) and \(b\) also divides \(b + ka\). Conversely, any
 
 ## Implementation
 
+Given an array and \(q\) queries \(x\), print \(\gcd(a_1 + x, \dots, a_n + x)\) for each in \(O(\log)\).
+
 ```cpp
-// gcd of (a[i] + x) for all i, for many x, in O(1) each after O(n) setup
-long long g = 0;
-for (int i = 1; i < n; i++) g = gcd(g, llabs(a[i] - a[0]));
-auto query = [&](long long x) { return gcd(a[0] + x, g); };
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int n, q;
+    cin >> n >> q;
+    vector<ll> a(n);
+    for (auto &v : a) cin >> v;
+
+    ll g = 0;
+    for (int i = 1; i < n; i++)
+        g = gcd(g, llabs(a[i] - a[0]));
+
+    while (q--) {
+        ll x;
+        cin >> x;
+        cout << gcd(a[0] + x, g) << '\n';
+    }
+}
 ```
 
 ## Problems
