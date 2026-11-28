@@ -22,11 +22,11 @@ import yaml
 
 LEVELS = {"Easy": 1, "Medium": 2, "Hard": 3}
 BOOK_ICON = (
-    '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 3.5c1.6-.9 3.6-.9 5.5.3 '
+    '<svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.5c1.6-.9 3.6-.9 5.5.3 '
     '1.9-1.2 3.9-1.2 5.5-.3v9c-1.6-.9-3.6-.9-5.5.3-1.9-1.2-3.9-1.2-5.5-.3z"/><path d="M8 3.8v9.3"/></svg>'
 )
 ARROW = (
-    '<svg class="i" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>'
+    '<svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>'
 )
 
 _book = {}

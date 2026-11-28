@@ -17,7 +17,6 @@ theme:
   features:
     - navigation.tabs
     - navigation.indexes
-    - navigation.instant
     - navigation.footer
     - toc.follow
     - search.suggest
@@ -40,10 +39,10 @@ hooks:
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css
-  - stylesheets/extra.css
+  - stylesheets/extra.css?v=4
 
 extra_javascript:
-  - javascripts/katex.js
+  - javascripts/katex.js?v=4
   - https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js
   - https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js
 
