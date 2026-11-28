@@ -1574,3 +1574,51 @@ svg.i {
     display: grid !important;
   }
 }
+
+/* Material gives every cell min-width: 5rem; let small tables fit the column */
+.md-typeset table:not([class]) th,
+.md-typeset table:not([class]) td {
+  min-width: 0;
+}
+
+.md-nav__title .md-nav__button.md-logo {
+  display: none;
+}
+
+/* Let body cells wrap so tables fit the column; headers wrap on phones */
+.md-typeset table:not([class]) td {
+  white-space: normal;
+}
+
+.md-typeset table:not([class]) td:first-child,
+.md-typeset .cp-run td {
+  white-space: nowrap;
+}
+
+@media screen and (max-width: 759px) {
+  .md-typeset table:not([class]) th {
+    white-space: normal;
+  }
+}
+
+/* Display math: KaTeX adds its own margins; the wrapper already spaces it */
+.md-typeset .katex-display {
+  margin: 0;
+}
+
+.md-typeset details > summary::after {
+  background-color: var(--text-muted) !important;
+}
+
+/* Home between phone and desktop: keep the display title on one line */
+@media screen and (min-width: 760px) and (max-width: 1099px) {
+  .md-typeset .cp-hero {
+    grid-template-columns: minmax(0, 1fr) 400px;
+    gap: 40px;
+  }
+  .md-typeset h1.cp-display {
+    font-size: 88px;
+    line-height: 84px;
+    white-space: nowrap;
+  }
+}
