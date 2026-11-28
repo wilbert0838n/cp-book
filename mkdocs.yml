@@ -55,6 +55,7 @@ nav:
       - number-theory/index.md
       - Next / Max Prime via Bertrand: number-theory/bertrand-next-max-prime.md
       - gcd(a + b, a) = gcd(b, a): number-theory/gcd-shift.md
+      - Jacobsthal's Function: number-theory/jacobsthal.md
   - STL:
       - stl/index.md
       - vector::assign: stl/vector-assign.md
