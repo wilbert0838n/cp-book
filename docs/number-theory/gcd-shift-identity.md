@@ -1,4 +1,4 @@
-# gcd(a + b, a) = gcd(b, a)
+# GCD Shift Identity
 
 ## Idea
 
@@ -20,7 +20,7 @@ Any \(d\) dividing both \(a\) and \(b\) also divides \(b + ka\). Conversely, any
 
 ## Where it shows up
 
-- Proving a gcd condition is automatic, as in [Next / Max Prime via Bertrand](bertrand-next-max-prime.md).
+- Proving a gcd condition is automatic, as in [Bertrand's Postulate](bertrand-postulate.md).
 - \(\gcd(a_1 + x, a_2 + x, \dots, a_n + x) = \gcd(a_1 + x, a_2 - a_1, \dots, a_n - a_1)\), which turns a query for many values of \(x\) into one precomputed gcd of differences.
 - \(\gcd(n, n + 1) = 1\): consecutive integers are always coprime.
 

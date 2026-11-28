@@ -1,7 +1,9 @@
 # Number Theory
 
-| Entry | Idea in one line |
+Primes, divisibility and coprimality.
+
+| Entry | Key result |
 |---|---|
-| [Next / Max Prime via Bertrand](bertrand-next-max-prime.md) | There is always a prime in \((x, 2x]\), so "add \(y \le x\) to make a prime" always has an answer |
-| [gcd(a + b, a) = gcd(b, a)](gcd-shift.md) | Adding a multiple of one argument never changes the gcd |
-| [Jacobsthal's Function](jacobsthal.md) | Any 66 consecutive integers contain one coprime to any \(n \le 10^{14}\) |
+| [Bertrand's Postulate](bertrand-postulate.md) | A prime always exists in \((x, 2x]\) |
+| [GCD Shift Identity](gcd-shift-identity.md) | \(\gcd(a, b + ka) = \gcd(a, b)\) |
+| [Jacobsthal's Function](jacobsthal.md) | Integers coprime to \(n\) are never far apart |

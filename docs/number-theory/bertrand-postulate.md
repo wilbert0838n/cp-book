@@ -1,4 +1,4 @@
-# Next / Max Prime via Bertrand
+# Bertrand's Postulate
 
 ## Idea
 
@@ -20,7 +20,7 @@ Set \(y = p - x\). Then \(1 \le y \le x\) and \(x + y = p\) is prime.
 \gcd(y, x) = \gcd(x + y, x) = \gcd(p, x).
 \]
 
-Since \(p\) is prime and \(p > x\), \(p\) does not divide \(x\), so \(\gcd(p, x) = 1\). Every prime in \((x, 2x]\) gives a valid \(y\). See [gcd(a + b, a) = gcd(b, a)](gcd-shift.md).
+Since \(p\) is prime and \(p > x\), \(p\) does not divide \(x\), so \(\gcd(p, x) = 1\). Every prime in \((x, 2x]\) gives a valid \(y\). See [GCD Shift Identity](gcd-shift-identity.md).
 
 ## Finding y
 

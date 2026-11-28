@@ -1,5 +1,7 @@
-# STL
+# Standard Library
 
-| Entry | Idea in one line |
+Behaviour and pitfalls of the C++ standard library that matter in contests.
+
+| Entry | Key result |
 |---|---|
-| [vector::assign](vector-assign.md) | Replace all contents and resize in one call, which makes it ideal for resetting between test cases |
+| [`std::vector::assign`](vector-assign.md) | Replace contents and resize in one call |

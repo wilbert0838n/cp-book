@@ -1,4 +1,4 @@
-# Jacobsthal's Function: Coprimes Are Never Far Apart
+# Jacobsthal's Function
 
 ## Idea
 
