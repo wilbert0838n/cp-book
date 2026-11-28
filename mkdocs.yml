@@ -1,58 +1,54 @@
 site_name: CP Book
-site_description: A reference of ideas, results and techniques for competitive programming.
+site_description: Ideas, results and techniques for competitive programming, each stated precisely, explained simply and paired with contest-ready C++.
 site_author: Wilbert Rohan Nadar
 site_url: https://wilbert0838n.github.io/cp-book/
 repo_url: https://github.com/wilbert0838n/cp-book
-repo_name: wilbert0838n/cp-book
+repo_name: GitHub
 edit_uri: edit/main/docs/
-copyright: Text CC BY-SA 4.0 · Code MIT · © 2026 Wilbert Rohan Nadar
+copyright: Text CC BY-SA 4.0, Code MIT, © 2026 Wilbert Rohan Nadar
 
 theme:
   name: material
-  logo: assets/logo.svg
-  favicon: assets/logo.svg
+  font: false
   icon:
-    repo: fontawesome/brands/github
-  font:
-    text: Inter
-    code: JetBrains Mono
+    repo: octicons/mark-github-16
+    previous: octicons/arrow-left-16
+    next: octicons/arrow-right-16
   features:
     - navigation.tabs
-    - navigation.tabs.sticky
     - navigation.indexes
     - navigation.instant
-    - navigation.tracking
-    - navigation.top
     - navigation.footer
     - toc.follow
     - search.suggest
     - search.highlight
     - content.code.copy
-    - content.action.edit
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: custom
-      accent: custom
       toggle:
-        icon: material/weather-night
-        name: Dark mode
+        icon: octicons/moon-16
+        name: Switch to dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: custom
-      accent: custom
       toggle:
-        icon: material/weather-sunny
-        name: Light mode
+        icon: octicons/sun-16
+        name: Switch to light mode
+
+hooks:
+  - hooks/cp.py
 
 extra_css:
+  - https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css
   - stylesheets/extra.css
+
+extra_javascript:
+  - javascripts/katex.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js
+  - https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js
 
 extra:
   generator: false
-  social:
-    - icon: fontawesome/brands/github
-      link: https://github.com/wilbert0838n/cp-book
 
 markdown_extensions:
   - admonition
@@ -61,20 +57,12 @@ markdown_extensions:
   - tables
   - pymdownx.details
   - pymdownx.superfences
-  - pymdownx.highlight:
-      anchor_linenums: true
+  - pymdownx.highlight
   - pymdownx.inlinehilite
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
   - pymdownx.arithmatex:
       generic: true
   - toc:
-      permalink: true
-
-extra_javascript:
-  - javascripts/mathjax.js
-  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+      permalink: "#"
 
 nav:
   - Home: index.md

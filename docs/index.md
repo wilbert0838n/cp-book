@@ -1,48 +1,34 @@
 ---
+title: CP Book
 hide:
   - navigation
   - toc
+  - footer
 ---
 
-<div class="hero" markdown>
+<div class="cp-hero" markdown>
+<div class="cp-hero-text" markdown>
 
-# CP Book
+<h1 class="cp-display">CP Book</h1>
 
-A reference of ideas, results and techniques for competitive programming, organised by topic. Each entry states the result, explains why it holds and gives contest-ready C++.
+<p class="cp-hero-desc">Ideas, results and techniques for competitive programming, each stated precisely, explained simply and paired with contest-ready C++.</p>
+
+<!-- cp:stats -->
+
+<div class="cp-actions">
+  <a class="cp-btn primary" href="#chapters">Browse chapters</a>
+  <label class="cp-btn" for="__search">Search <span class="cp-kbd">/</span></label>
+</div>
 
 </div>
 
-## Topics
-
-<div class="grid cards" markdown>
-
--   :material-sigma:{ .lg .middle } **Number Theory**
-
-    ---
-
-    Primes, divisibility and coprimality.
-
-    [:octicons-arrow-right-24: Browse](number-theory/index.md)
-
--   :material-code-braces:{ .lg .middle } **Standard Library**
-
-    ---
-
-    C++ standard library behaviour and pitfalls that matter in contests.
-
-    [:octicons-arrow-right-24: Browse](stl/index.md)
+<!-- cp:recent -->
 
 </div>
 
-## How entries are structured
+<div class="cp-sec" markdown>
+<div class="cp-sec-head" id="chapters"><h2>Chapters</h2></div>
 
-| Section | Contents |
-|---|---|
-| **Idea** | The takeaway in one or two lines |
-| **Statement** | The precise result |
-| **Why it works** | Proof or intuition |
-| **Implementation** | Contest-ready C++ |
-| **Problems** | Where the idea appears |
+<!-- cp:chapters -->
 
-!!! tip "Offline copy"
-    Clone the repository or use **Code → Download ZIP** on GitHub. Every page is plain Markdown.
+</div>

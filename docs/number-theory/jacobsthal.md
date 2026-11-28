@@ -1,3 +1,15 @@
+---
+title: "Jacobsthal's Function"
+summary: "Coprimes are never far apart."
+statement: '\exists\, c \in [x,\, x + j(n)) : \gcd(c, n) = 1'
+difficulty: Medium
+added: 2026-11-29
+updated: 2026-11-29
+prerequisites:
+  - page: gcd-shift-identity.md
+    why: "so that gcd(x, n) depends only on x mod n."
+---
+
 # Jacobsthal's Function
 
 ## Idea
@@ -16,15 +28,24 @@ Take \(n = 30 = 2 \cdot 3 \cdot 5\). There are three blockers:
 
 Now look for the longest run of numbers that are **all** blocked:
 
-| Number | 24 | 25 | 26 | 27 | 28 | 29 |
+<div class="cp-run" markdown>
+
+| \(x\) | 24 | 25 | 26 | 27 | 28 | 29 |
 |---|---|---|---|---|---|---|
-| Blocked by | 2 | 5 | 2 | 3 | 2 | none |
+| Blocked by | 2 | 5 | 2 | 3 | 2 | coprime |
+
+</div>
 
 24 to 28 are all blocked, and 29 is free. That's a run of 5 blocked numbers. With only three blockers you can't make a longer run, so any 6 consecutive integers always contain a free one.
 
 That number, 6, is \(j(30)\).
 
-**Jacobsthal's function \(j(n)\)** is the smallest \(m\) such that every \(m\) consecutive integers contain one coprime to \(n\). In other words, the longest blocked run is \(j(n) - 1\).
+<div class="cp-def" markdown>
+<b>Definition</b>
+
+**Jacobsthal's function** \(j(n)\) is the smallest \(m\) such that every \(m\) consecutive integers contain one coprime to \(n\). In other words, the longest blocked run is \(j(n) - 1\).
+
+</div>
 
 ## Two key facts
 
@@ -51,8 +72,8 @@ Even with 15 blockers you never need more than 100 steps.
 
 A number can't have many distinct primes, because even the smallest ones multiply up fast. \(2 \cdot 3 \cdot 5 \cdots 29\) (10 primes) is already about \(6.5 \times 10^9\).
 
-| \(n\) up to | At most this many distinct primes | Coprime guaranteed within |
-|---|---|---|
+| \(n\) up to | Max distinct primes | Coprime guaranteed within |
+|---|--:|--:|
 | \(10^9\) | 9 | 40 |
 | \(10^{14}\) | 12 | 66 |
 | \(10^{18}\) | 15 | 100 |
@@ -67,11 +88,13 @@ To be coprime to **both** \(a\) and \(b\), be coprime to \(a \cdot b\). Its bloc
 
 Smallest \(c > a\) coprime to both \(a\) and \(b\). The loop stops within \(j(a \cdot b)\) steps.
 
-```cpp
+```cpp title="next_coprime.cpp"
 ll c = a + 1;
 while (gcd(c, a) != 1 || gcd(c, b) != 1) c++;
 ```
 
 ## Problems
 
-- [Codeforces 2284 C2](https://codeforces.com/contest/2284/problem/C2)
+| Source | Problem |
+|---|---|
+| Codeforces | [2284 C2](https://codeforces.com/contest/2284/problem/C2) |

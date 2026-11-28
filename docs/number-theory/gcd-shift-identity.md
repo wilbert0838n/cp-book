@@ -1,3 +1,12 @@
+---
+title: "GCD Shift Identity"
+summary: "Shifting by a multiple keeps the gcd."
+statement: '\gcd(a,\, b + ka) = \gcd(a,\, b)'
+difficulty: Easy
+added: 2026-11-27
+updated: 2026-11-27
+---
+
 # GCD Shift Identity
 
 ## Idea
@@ -28,7 +37,7 @@ Any \(d\) dividing both \(a\) and \(b\) also divides \(b + ka\). Conversely, any
 
 Given an array and \(q\) queries \(x\), print \(\gcd(a_1 + x, \dots, a_n + x)\) for each in \(O(\log)\).
 
-```cpp
+```cpp title="gcd_shift.cpp"
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -53,7 +62,3 @@ int main() {
     }
 }
 ```
-
-## Problems
-
-- _Add problem links here._

@@ -1,3 +1,15 @@
+---
+title: "Bertrand's Postulate"
+summary: "A prime always exists between x and 2x."
+statement: '\exists\, p \text{ prime}: \; x < p \le 2x'
+difficulty: Easy
+added: 2026-11-27
+updated: 2026-11-27
+prerequisites:
+  - page: gcd-shift-identity.md
+    why: "to see why the gcd condition holds automatically."
+---
+
 # Bertrand's Postulate
 
 ## Idea
@@ -42,7 +54,7 @@ Prime gaps are small in practice (at most a few hundred for numbers up to \(10^9
 
 Prints the smallest and the largest valid \(y\) for each test case.
 
-```cpp
+```cpp title="bertrand.cpp"
 #include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
@@ -78,7 +90,7 @@ int main() {
 ```
 
 ??? tip "Large x (up to 1e18): swap in deterministic Miller-Rabin"
-    ```cpp
+    ```cpp title="is_prime_mr.cpp"
     ll power(ll a, ll e, ll m) {
         ll r = 1;
         a %= m;
@@ -109,7 +121,3 @@ int main() {
         return true;
     }
     ```
-
-## Problems
-
-- _Add the problem link where you found this._

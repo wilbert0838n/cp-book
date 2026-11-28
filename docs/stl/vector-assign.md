@@ -1,4 +1,13 @@
-# `std::vector::assign`
+---
+title: "std::vector::assign"
+summary: "Replace the contents and resize in one call."
+statement_code: "v.assign(n, val)"
+difficulty: Easy
+added: 2026-11-27
+updated: 2026-11-27
+---
+
+# std::vector::assign
 
 ## Idea
 
@@ -18,7 +27,7 @@ v.assign({7, 8, 9});           // {7, 8, 9}         initializer list
 
 Resetting arrays between test cases, shown here with a BFS on a fresh graph each test:
 
-```cpp
+```cpp title="bfs_reset.cpp"
 #include <bits/stdc++.h>
 using namespace std;
 

@@ -1,7 +1,14 @@
+---
+title: Standard Library
+summary: C++ behaviour and pitfalls in contests
+hide:
+  - toc
+---
+
 # Standard Library
 
-Behaviour and pitfalls of the C++ standard library that matter in contests.
+<p class="cp-lead">C++ standard library behaviour and pitfalls that matter in contests.</p>
 
-| Entry | Key result |
-|---|---|
-| [`std::vector::assign`](vector-assign.md) | Replace contents and resize in one call |
+<!-- cp:chapter-meta -->
+
+<!-- cp:entries -->
