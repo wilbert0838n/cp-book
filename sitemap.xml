@@ -2,30 +2,34 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/contributing/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/bertrand-next-max-prime/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/gcd-shift/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
+    </url>
+    <url>
+         <loc>https://wilbert0838n.github.io/cp-book/number-theory/jacobsthal/</loc>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/stl/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/stl/vector-assign/</loc>
-         <lastmod>2026-11-27</lastmod>
+         <lastmod>2026-11-28</lastmod>
     </url>
 </urlset>
