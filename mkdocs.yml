@@ -9,6 +9,7 @@ copyright: Text CC BY-SA 4.0, Code MIT, © 2026 Wilbert Rohan Nadar
 
 theme:
   name: material
+  custom_dir: overrides
   font: false
   icon:
     repo: octicons/mark-github-16
