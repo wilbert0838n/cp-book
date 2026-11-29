@@ -57,6 +57,8 @@ markdown_extensions:
   - tables
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.highlight
   - pymdownx.inlinehilite
   - pymdownx.arithmatex:
@@ -73,5 +75,5 @@ nav:
       - Jacobsthal's Function: number-theory/jacobsthal.md
   - Standard Library:
       - stl/index.md
-      - std::vector::assign: stl/vector-assign.md
+      - std::priority_queue and Heaps: stl/priority-queue.md
   - Contributing: contributing.md
