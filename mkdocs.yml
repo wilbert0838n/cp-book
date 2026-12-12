@@ -73,6 +73,9 @@ nav:
       - Bertrand's Postulate: number-theory/bertrand-postulate.md
       - GCD Shift Identity: number-theory/gcd-shift-identity.md
       - Jacobsthal's Function: number-theory/jacobsthal.md
+  - Randomized Algorithms:
+      - randomized/index.md
+      - Randomized Guessing: randomized/random-guessing.md
   - Standard Library:
       - stl/index.md
       - std::priority_queue and Heaps: stl/priority-queue.md
