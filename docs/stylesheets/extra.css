@@ -1948,3 +1948,37 @@ svg.i {
   margin: 18px 0 20px;
   padding: 0;
 }
+
+/* ---------- Figures ---------- */
+.md-typeset figure.cp-fig {
+  margin: 24px 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+}
+
+.md-typeset figure.cp-fig svg {
+  display: block;
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.md-typeset figure.cp-fig .grid { stroke: var(--border); stroke-width: 1; }
+.md-typeset figure.cp-fig .hull { fill: var(--accent-subtle); stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.md-typeset figure.cp-fig .pt { fill: var(--ink); }
+.md-typeset figure.cp-fig .pt-in { fill: var(--text-muted); }
+.md-typeset figure.cp-fig .pt-mid { fill: var(--surface); stroke: var(--accent); stroke-width: 2; }
+.md-typeset figure.cp-fig text { fill: var(--text-muted); font-family: var(--md-code-font-family); font-size: 11px; }
+
+.md-typeset figure.cp-fig figcaption {
+  margin: 12px auto 0;
+  max-width: none;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--text-muted);
+  text-align: center;
+}

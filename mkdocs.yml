@@ -76,6 +76,9 @@ nav:
   - Randomized Algorithms:
       - randomized/index.md
       - Randomized Guessing: randomized/random-guessing.md
+  - Geometry:
+      - geometry/index.md
+      - Convex Hull: geometry/convex-hull.md
   - Standard Library:
       - stl/index.md
       - std::priority_queue and Heaps: stl/priority-queue.md
