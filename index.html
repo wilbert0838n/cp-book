@@ -304,6 +304,28 @@
     
     
       <li class="md-tabs__item">
+        <a href="geometry/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Geometry
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
         <a href="stl/" class="md-tabs__link">
           
   
@@ -763,14 +785,14 @@
         
           
           <div class="md-nav__link md-nav__container">
-            <a href="stl/" class="md-nav__link ">
+            <a href="geometry/" class="md-nav__link ">
               
   
   
   <span class="md-ellipsis">
     
   
-    Standard Library
+    Geometry
   
 
     
@@ -789,6 +811,108 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="geometry/convex-hull/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convex Hull
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="stl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Library
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -928,9 +1052,9 @@
 <h1 class="cp-display" id="cp-book">CP Book<a class="headerlink" href="#cp-book" title="Permanent link">#</a></h1>
 <p class="cp-hero-desc">Ideas, results and techniques for competitive programming, each stated precisely, explained simply and paired with contest-ready C++.</p>
 <ul class="cp-stats">
-<li><b>5</b>entries</li>
+<li><b>6</b>entries</li>
 <li aria-hidden="true" class="dot"></li>
-<li><b>3</b>chapters</li>
+<li><b>4</b>chapters</li>
 <li aria-hidden="true" class="dot"></li>
 <li><b>C++17</b>all code</li>
 </ul>
@@ -940,7 +1064,7 @@
 </div>
 </div>
 <div class="cp-panel">
-<header><b>Recently added</b></header><a class="cp-stmt" href="randomized/random-guessing/"><span class="m"><span class="arithmatex">\(P(\text{all } k \text{ guesses fail}) \le (1 - p)^k\)</span></span><span class="t"><b>Randomized Guessing</b><span>Randomized Algorithms</span></span></a><a class="cp-stmt" href="stl/priority-queue/"><span class="m"><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;&gt;&gt;</code></span><span class="t"><b>std::priority_queue and Heaps</b><span>Standard Library</span></span></a><a class="cp-stmt" href="number-theory/jacobsthal/"><span class="m"><span class="arithmatex">\(\exists\, c \in [x,\, x + j(n)) : \gcd(c, n) = 1\)</span></span><span class="t"><b>Jacobsthal&#x27;s Function</b><span>Number Theory</span></span></a></div>
+<header><b>Recently added</b></header><a class="cp-stmt" href="geometry/convex-hull/"><span class="m"><span class="arithmatex">\(\vec{OA} \times \vec{OB} &gt; 0 \Leftrightarrow \text{left turn}\)</span></span><span class="t"><b>Convex Hull</b><span>Geometry</span></span></a><a class="cp-stmt" href="randomized/random-guessing/"><span class="m"><span class="arithmatex">\(P(\text{all } k \text{ guesses fail}) \le (1 - p)^k\)</span></span><span class="t"><b>Randomized Guessing</b><span>Randomized Algorithms</span></span></a><a class="cp-stmt" href="stl/priority-queue/"><span class="m"><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;&gt;&gt;</code></span><span class="t"><b>std::priority_queue and Heaps</b><span>Standard Library</span></span></a></div>
 </div>
 <div class="cp-sec">
 <div class="cp-sec-head" id="chapters">
@@ -949,7 +1073,8 @@
 <ul class="cp-chapters">
 <li><a class="cp-chapter" href="number-theory/"><span class="no">01</span><span class="name">Number Theory</span><span class="desc">Primes, divisibility and coprimality</span><span class="count">3 entries</span><span class="go"><svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
 <li><a class="cp-chapter" href="randomized/"><span class="no">02</span><span class="name">Randomized Algorithms</span><span class="desc">Guess at random, check fast, repeat</span><span class="count">1 entry</span><span class="go"><svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
-<li><a class="cp-chapter" href="stl/"><span class="no">03</span><span class="name">Standard Library</span><span class="desc">C++ behaviour and pitfalls in contests</span><span class="count">1 entry</span><span class="go"><svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
+<li><a class="cp-chapter" href="geometry/"><span class="no">03</span><span class="name">Geometry</span><span class="desc">Points, turns and shapes, with exact integer arithmetic</span><span class="count">1 entry</span><span class="go"><svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
+<li><a class="cp-chapter" href="stl/"><span class="no">04</span><span class="name">Standard Library</span><span class="desc">C++ behaviour and pitfalls in contests</span><span class="count">1 entry</span><span class="go"><svg class="i" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a></li>
 </ul>
 </div>
 

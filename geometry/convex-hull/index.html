@@ -1,0 +1,1721 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Wrap a rubber band around the points, using only one integer test: which way do three points turn?">
+      
+      
+        <meta name="author" content="Wilbert Rohan Nadar">
+      
+      
+        <link rel="canonical" href="https://wilbert0838n.github.io/cp-book/geometry/convex-hull/">
+      
+      
+        <link rel="prev" href="../">
+      
+      
+        <link rel="next" href="../../stl/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Convex Hull - CP Book</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css?v=4">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="CP Book">
+    <meta property="og:title" content="Convex Hull">
+    <meta property="og:description" content="Wrap a rubber band around the points, using only one integer test: which way do three points turn?">
+    <meta property="og:url" content="https://wilbert0838n.github.io/cp-book/geometry/convex-hull/">
+    <meta property="og:image" content="https://wilbert0838n.github.io/cp-book/assets/social/geometry/convex-hull.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Convex Hull: Wrap a rubber band around the points, using only one integer test: which way do three points turn?">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Convex Hull">
+    <meta name="twitter:description" content="Wrap a rubber band around the points, using only one integer test: which way do three points turn?">
+    <meta name="twitter:image" content="https://wilbert0838n.github.io/cp-book/assets/social/geometry/convex-hull.png">
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#convex-hull" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="CP Book" class="md-header__button md-logo" aria-label="CP Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            CP Book
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Convex Hull
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M9.598 1.591a.75.75 0 0 1 .785-.175 7.001 7.001 0 1 1-8.967 8.967.75.75 0 0 1 .961-.96 5.5 5.5 0 0 0 7.046-7.046.75.75 0 0 1 .175-.786m1.616 1.945a7 7 0 0 1-7.678 7.678 5.499 5.499 0 1 0 7.678-7.678"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 12a4 4 0 1 1 0-8 4 4 0 0 1 0 8m0-1.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5m5.657-8.157a.75.75 0 0 1 0 1.061l-1.061 1.06a.749.749 0 0 1-1.275-.326.75.75 0 0 1 .215-.734l1.06-1.06a.75.75 0 0 1 1.06 0Zm-9.193 9.193a.75.75 0 0 1 0 1.06l-1.06 1.061a.75.75 0 1 1-1.061-1.06l1.06-1.061a.75.75 0 0 1 1.061 0M8 0a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0V.75A.75.75 0 0 1 8 0M3 8a.75.75 0 0 1-.75.75H.75a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 3 8m13 0a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 16 8m-8 5a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 8 13m3.536-1.464a.75.75 0 0 1 1.06 0l1.061 1.06a.75.75 0 0 1-1.06 1.061l-1.061-1.06a.75.75 0 0 1 0-1.061M2.343 2.343a.75.75 0 0 1 1.061 0l1.06 1.061a.75.75 0 0 1-.018 1.042.75.75 0 0 1-1.042.018l-1.06-1.06a.75.75 0 0 1 0-1.06Z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.042.018.75.75 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/wilbert0838n/cp-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../number-theory/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Number Theory
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../randomized/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Randomized Algorithms
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Geometry
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../stl/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Standard Library
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../contributing/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Contributing
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="CP Book" class="md-nav__button md-logo" aria-label="CP Book" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    CP Book
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/wilbert0838n/cp-book" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.01 8.01 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27s-1.36.09-2 .27c-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../number-theory/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Number Theory
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Number Theory
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../number-theory/bertrand-postulate/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bertrand's Postulate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../number-theory/gcd-shift-identity/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GCD Shift Identity
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../number-theory/jacobsthal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Jacobsthal's Function
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../randomized/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Randomized Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Randomized Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../randomized/random-guessing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Randomized Guessing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Geometry
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_4" id="__nav_4_label" tabindex="">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Geometry
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convex Hull
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Convex Hull
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-intuition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The intuition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-only-tool-which-way-do-three-points-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The only tool: which way do three points turn?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#andrews-monotone-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Andrew's monotone chain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Andrew&#39;s monotone chain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#walking-through-the-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walking through the picture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#points-on-an-edge-0-or-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Points on an edge: &lt; 0 or &lt;= 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-smart-one-parabolas-that-become-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A smart one: parabolas that become lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-cses-2195" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference: CSES 2195
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../stl/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Library
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_5" id="__nav_5_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Standard Library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../stl/priority-queue/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    std::priority_queue and Heaps
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../contributing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Contributing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#idea" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Idea
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-intuition" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The intuition
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-only-tool-which-way-do-three-points-turn" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The only tool: which way do three points turn?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#andrews-monotone-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Andrew's monotone chain
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Andrew&#39;s monotone chain">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#walking-through-the-picture" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Walking through the picture
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#points-on-an-edge-0-or-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Points on an edge: &lt; 0 or &lt;= 0
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#the-code" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The code
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#a-smart-one-parabolas-that-become-lines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        A smart one: parabolas that become lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pitfalls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Pitfalls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reference-cses-2195" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reference: CSES 2195
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#problems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Problems
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<p class="cp-crumbs"><a href="../">Geometry</a></p>
+<h1 id="convex-hull">Convex Hull<a class="headerlink" href="#convex-hull" title="Permanent link">#</a></h1>
+<p class="cp-lead">Wrap a rubber band around the points, using only one integer test: which way do three points turn?</p>
+<p class="cp-meta"><span class="cp-badge" data-level="2"><span class="cp-bars" aria-hidden="true"><i></i><i></i><i></i></span>Medium</span><span class="dot" aria-hidden="true"></span><span>10 min read</span><span class="dot" aria-hidden="true"></span><span>Updated <time datetime="2026-12-13">13 Dec 2026</time></span></p>
+
+<h2 id="idea">Idea<a class="headerlink" href="#idea" title="Permanent link">#</a></h2>
+<p>The <strong>convex hull</strong> of a set of points is the smallest convex polygon that contains all of them. Sort the points from left to right and walk across them twice, once along the bottom and once along the top. Keep a stack of the boundary so far, and whenever the last three points <strong>turn the wrong way</strong>, the middle one is not on the boundary: pop it. Every point is pushed once and popped at most once, so after sorting the walk is <span class="arithmatex">\(O(n)\)</span>.</p>
+<h2 id="the-intuition">The intuition<a class="headerlink" href="#the-intuition" title="Permanent link">#</a></h2>
+<p>Hammer a nail into a board at every point, stretch a rubber band around all of them, and let go. The band snaps tight against the outermost nails. The shape it makes is the convex hull, and the nails it touches are the hull points.</p>
+<figure class="cp-fig">
+<svg viewBox="0 0 340 262" width="340" height="262" role="img" aria-label="Six points with their convex hull drawn as a triangle">
+  <g class="grid">
+    <line x1="80" y1="30" x2="80" y2="240"/><line x1="130" y1="30" x2="130" y2="240"/><line x1="180" y1="30" x2="180" y2="240"/><line x1="230" y1="30" x2="230" y2="240"/><line x1="280" y1="30" x2="280" y2="240"/>
+    <line x1="60" y1="50" x2="300" y2="50"/><line x1="60" y1="95" x2="300" y2="95"/><line x1="60" y1="140" x2="300" y2="140"/><line x1="60" y1="185" x2="300" y2="185"/><line x1="60" y1="230" x2="300" y2="230"/>
+  </g>
+  <path class="hull" d="M80 230 L280 140 L180 95 L80 50 Z"/>
+  <circle class="pt-in" cx="130" cy="140" r="4.5"/>
+  <circle class="pt-in" cx="180" cy="140" r="4.5"/>
+  <circle class="pt" cx="80" cy="230" r="5"/>
+  <circle class="pt" cx="280" cy="140" r="5"/>
+  <circle class="pt" cx="80" cy="50" r="5"/>
+  <circle class="pt-mid" cx="180" cy="95" r="5"/>
+  <text x="40" y="234">(2,1)</text>
+  <text x="290" y="144">(6,3)</text>
+  <text x="40" y="54">(2,5)</text>
+  <text x="188" y="84">(4,4)</text>
+  <text x="104" y="160">(3,3)</text>
+  <text x="166" y="160">(4,3)</text>
+</svg>
+<figcaption>The band touches three corners. (4,4) sits exactly on the top edge, and (3,3), (4,3) are inside.</figcaption>
+</figure>
+
+<p>Two things are worth noticing already:</p>
+<ul>
+<li>A corner of the hull is always an <strong>extreme</strong> point in some direction. The leftmost point and the rightmost point are always on the hull, which is why sorting by <span class="arithmatex">\(x\)</span> is a good way in.</li>
+<li>A point can touch the band without bending it, like (4,4) above. Whether such points count as "on the hull" depends on the problem, and the code below handles both with a one-character change.</li>
+</ul>
+<h2 id="the-only-tool-which-way-do-three-points-turn">The only tool: which way do three points turn?<a class="headerlink" href="#the-only-tool-which-way-do-three-points-turn" title="Permanent link">#</a></h2>
+<p>Walk from <span class="arithmatex">\(O\)</span> to <span class="arithmatex">\(A\)</span>, then from <span class="arithmatex">\(A\)</span> to <span class="arithmatex">\(B\)</span>. At <span class="arithmatex">\(A\)</span> you either turn left, turn right, or keep going straight. One integer expression tells you which:</p>
+<div class="cp-def">
+<p><b>The turn test</b></p>
+<div class="arithmatex">\[
+\begin{aligned}
+\operatorname{cross}(O, A, B) = {} &amp;(A_x - O_x)(B_y - O_y) \\
+- {} &amp;(A_y - O_y)(B_x - O_x)
+\end{aligned}
+\]</div>
+<p>It is <strong>positive</strong> for a left (counter-clockwise) turn, <strong>negative</strong> for a right (clockwise) turn, and <strong>zero</strong> when the three points lie on one line.</p>
+</div>
+<p>Check it on the picture. From <span class="arithmatex">\((2,1)\)</span> to <span class="arithmatex">\((6,3)\)</span> then to <span class="arithmatex">\((4,4)\)</span>:</p>
+<div class="arithmatex">\[
+(6-2)(4-1) - (3-1)(4-2) = 8
+\]</div>
+<p>which is positive: a left turn, as it looks. From <span class="arithmatex">\((6,3)\)</span> to <span class="arithmatex">\((4,4)\)</span> then to <span class="arithmatex">\((2,5)\)</span>:</p>
+<div class="arithmatex">\[
+(4-6)(5-3) - (4-3)(2-6) = 0
+\]</div>
+<p>so the path goes straight, because <span class="arithmatex">\((4,4)\)</span> is on that edge. Everything is integer arithmetic, so there is no epsilon and no rounding. This single function is the entire geometry in the algorithm.</p>
+<h2 id="andrews-monotone-chain">Andrew's monotone chain<a class="headerlink" href="#andrews-monotone-chain" title="Permanent link">#</a></h2>
+<p>Going around a convex polygon counter-clockwise, you only ever turn <strong>left</strong>. So build the boundary with a stack and refuse right turns.</p>
+<ol>
+<li>Sort the points by <span class="arithmatex">\(x\)</span>, breaking ties by <span class="arithmatex">\(y\)</span>.</li>
+<li><strong>Lower hull.</strong> Go left to right. Before pushing a point, look at the top two of the stack and the new point. While they make a right turn, pop the top. Then push.</li>
+<li><strong>Upper hull.</strong> Go right to left over the same points and do the same thing, on top of the lower hull.</li>
+<li>The first point ends up pushed twice (it starts the lower hull and ends the upper one), so drop the last copy.</li>
+</ol>
+<p>Why is popping safe? If <span class="arithmatex">\(O \to A \to B\)</span> turns right, then <span class="arithmatex">\(A\)</span> lies on the inner side of the segment <span class="arithmatex">\(O B\)</span>. The band would stretch straight from <span class="arithmatex">\(O\)</span> to <span class="arithmatex">\(B\)</span> and never touch <span class="arithmatex">\(A\)</span>, so <span class="arithmatex">\(A\)</span> is not on the boundary, and it never will be later either.</p>
+<h3 id="walking-through-the-picture">Walking through the picture<a class="headerlink" href="#walking-through-the-picture" title="Permanent link">#</a></h3>
+<p>Sorted points: <span class="arithmatex">\((2,1), (2,5), (3,3), (4,3), (4,4), (6,3)\)</span>.</p>
+<p><strong>Lower hull</strong>, left to right:</p>
+<table>
+<thead>
+<tr>
+<th>New point</th>
+<th>Turn check</th>
+<th>Action</th>
+<th>Stack after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(2,1)</td>
+<td></td>
+<td>push</td>
+<td>(2,1)</td>
+</tr>
+<tr>
+<td>(2,5)</td>
+<td></td>
+<td>push</td>
+<td>(2,1) (2,5)</td>
+</tr>
+<tr>
+<td>(3,3)</td>
+<td>(2,1) (2,5) (3,3): <span class="arithmatex">\(-4\)</span>, right</td>
+<td>pop (2,5), push</td>
+<td>(2,1) (3,3)</td>
+</tr>
+<tr>
+<td>(4,3)</td>
+<td>(2,1) (3,3) (4,3): <span class="arithmatex">\(-2\)</span>, right</td>
+<td>pop (3,3), push</td>
+<td>(2,1) (4,3)</td>
+</tr>
+<tr>
+<td>(4,4)</td>
+<td>(2,1) (4,3) (4,4): <span class="arithmatex">\(+2\)</span>, left</td>
+<td>push</td>
+<td>(2,1) (4,3) (4,4)</td>
+</tr>
+<tr>
+<td>(6,3)</td>
+<td><span class="arithmatex">\(-2\)</span> then <span class="arithmatex">\(-4\)</span>, right twice</td>
+<td>pop (4,4), pop (4,3), push</td>
+<td>(2,1) (6,3)</td>
+</tr>
+</tbody>
+</table>
+<p>The bottom of the band is the single edge from <span class="arithmatex">\((2,1)\)</span> to <span class="arithmatex">\((6,3)\)</span>. Notice (4,3) survived one step and was popped later: the stack is only a draft of the boundary until the walk finishes.</p>
+<p><strong>Upper hull</strong>, right to left, continuing on the same stack:</p>
+<table>
+<thead>
+<tr>
+<th>New point</th>
+<th>Turn check</th>
+<th>Action</th>
+<th>Stack after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(4,4)</td>
+<td>(2,1) (6,3) (4,4): <span class="arithmatex">\(+8\)</span>, left</td>
+<td>push</td>
+<td>... (6,3) (4,4)</td>
+</tr>
+<tr>
+<td>(4,3)</td>
+<td>(6,3) (4,4) (4,3): <span class="arithmatex">\(+2\)</span>, left</td>
+<td>push</td>
+<td>... (6,3) (4,4) (4,3)</td>
+</tr>
+<tr>
+<td>(3,3)</td>
+<td>(4,4) (4,3) (3,3): <span class="arithmatex">\(-1\)</span>, right, then (6,3) (4,4) (3,3): <span class="arithmatex">\(+3\)</span></td>
+<td>pop (4,3), push</td>
+<td>... (6,3) (4,4) (3,3)</td>
+</tr>
+<tr>
+<td>(2,5)</td>
+<td>(4,4) (3,3) (2,5): <span class="arithmatex">\(-3\)</span>, right, then (6,3) (4,4) (2,5): <span class="arithmatex">\(0\)</span></td>
+<td>pop (3,3), push</td>
+<td>... (6,3) (4,4) (2,5)</td>
+</tr>
+<tr>
+<td>(2,1)</td>
+<td>(4,4) (2,5) (2,1): <span class="arithmatex">\(+8\)</span>, left</td>
+<td>push</td>
+<td>... (2,5) (2,1)</td>
+</tr>
+</tbody>
+</table>
+<p>Drop the duplicated <span class="arithmatex">\((2,1)\)</span> and the hull is <span class="arithmatex">\((2,1), (6,3), (4,4), (2,5)\)</span>, in counter-clockwise order. The straight turn at <span class="arithmatex">\((2,5)\)</span> gave <span class="arithmatex">\(0\)</span>, and because we only pop on a strictly negative value, <span class="arithmatex">\((4,4)\)</span> stayed.</p>
+<h2 id="points-on-an-edge-0-or-0">Points on an edge: <code>&lt; 0</code> or <code>&lt;= 0</code><a class="headerlink" href="#points-on-an-edge-0-or-0" title="Permanent link">#</a></h2>
+<p>This is the part people get wrong, and it is one character.</p>
+<table>
+<thead>
+<tr>
+<th>Pop when</th>
+<th>Collinear points on edges</th>
+<th>Use it when the problem asks for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cross(...) &lt; 0</code></td>
+<td><strong>kept</strong></td>
+<td>every point on the boundary (CSES 2195)</td>
+</tr>
+<tr>
+<td><code>cross(...) &lt;= 0</code></td>
+<td><strong>removed</strong></td>
+<td>only the corners, the "real" polygon</td>
+</tr>
+</tbody>
+</table>
+<p>With <code>&lt;= 0</code>, also remove duplicate points first, and handle the case where all points are on one line (the hull is then a segment or a single point). With <code>&lt; 0</code> and the CSES guarantee that the hull has positive area, the code below needs nothing extra.</p>
+<div class="admonition tip">
+<p class="admonition-title">Why sort ties by y?</p>
+<p>Points with the same <span class="arithmatex">\(x\)</span> must come in a fixed order so that the vertical edges at the far left and far right are walked in a consistent direction. Sorting pairs with <code>&lt;</code> does exactly this. In a stress test against a brute force, dropping the tie-break gave a wrong hull on about 3 in 10 small random inputs.</p>
+</div>
+<h2 id="the-code">The code<a class="headerlink" href="#the-code" title="Permanent link">#</a></h2>
+<div class="highlight"><span class="filename">convex_hull.cpp (CSES 2195)</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">ll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">P</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ll</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="c1">// &gt; 0: left turn (counter-clockwise), &lt; 0: right turn, = 0: straight</span>
+<span class="n">ll</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">P</span><span class="w"> </span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">x</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ios</span><span class="o">::</span><span class="n">sync_with_stdio</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cin</span><span class="p">.</span><span class="n">tie</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">sort</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="p">[](</span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// lower hull: left to right, pop on right turns only (keeps collinear points)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">cross</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">back</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// upper hull: right to left</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="kt">int</span><span class="p">)</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">low</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">cross</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">back</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">h</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span><span class="w">  </span><span class="c1">// the first point was added twice</span>
+
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">h</span><span class="p">)</span><span class="w"> </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">" "</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p><code>low</code> remembers how tall the stack was when the lower hull finished, so the upper pass can never pop into the lower hull. That is what stops the rightmost point from being thrown away.</p>
+<p>Time is <span class="arithmatex">\(O(n \log n)\)</span> for the sort plus <span class="arithmatex">\(O(n)\)</span> for the two walks. On <span class="arithmatex">\(2 \cdot 10^5\)</span> points it runs in about 0.05 s.</p>
+<h2 id="a-smart-one-parabolas-that-become-lines">A smart one: parabolas that become lines<a class="headerlink" href="#a-smart-one-parabolas-that-become-lines" title="Permanent link">#</a></h2>
+<p><a href="https://codeforces.com/problemset/problem/1142/C">Codeforces 1142C, U2</a>. You get up to <span class="arithmatex">\(10^5\)</span> points. Through every pair with different <span class="arithmatex">\(x\)</span>, draw the parabola <span class="arithmatex">\(y = x^2 + bx + c\)</span>. Count the parabolas with <strong>no point strictly above</strong> them.</p>
+<p>Parabolas look hopeless for a hull. The trick is that every one of them has the same <span class="arithmatex">\(x^2\)</span>. Subtract it from everything:</p>
+<div class="arithmatex">\[
+y = x^2 + bx + c \iff y - x^2 = bx + c
+\]</div>
+<p>Move every point <span class="arithmatex">\((x, y)\)</span> to <span class="arithmatex">\((x, y - x^2)\)</span>. Each parabola becomes a <strong>straight line</strong>, and "a point is above the parabola" becomes "a point is above the line", because we subtracted the same amount from both sides. So the question is now: how many lines through two points have every point on or below them? Those are exactly the edges of the <strong>upper hull</strong>.</p>
+<p>Two details fall out of the original statement:</p>
+<ul>
+<li>Points with the same <span class="arithmatex">\(x\)</span> give no parabola, and only the highest of them can ever be on top. Keep that one.</li>
+<li>Three points on one line make <strong>one</strong> parabola, not three. So pop on <code>&gt;= 0</code> (here we go left to right along the top, where a valid boundary only turns right), which merges collinear points into one edge.</li>
+</ul>
+<p>The answer is the number of points on the upper hull minus one.</p>
+<div class="highlight"><span class="filename">u2.cpp</span><pre><span></span><code><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;bits/stdc++.h&gt;</span>
+<span class="k">using</span><span class="w"> </span><span class="k">namespace</span><span class="w"> </span><span class="nn">std</span><span class="p">;</span>
+<span class="k">using</span><span class="w"> </span><span class="n">ll</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="kt">long</span><span class="p">;</span>
+
+<span class="k">struct</span><span class="w"> </span><span class="nc">P</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">ll</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">;</span><span class="w"> </span><span class="p">};</span>
+
+<span class="n">ll</span><span class="w"> </span><span class="nf">cross</span><span class="p">(</span><span class="n">P</span><span class="w"> </span><span class="n">o</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="p">(</span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">o</span><span class="p">.</span><span class="n">x</span><span class="p">);</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">ios</span><span class="o">::</span><span class="n">sync_with_stdio</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cin</span><span class="p">.</span><span class="n">tie</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;</span><span class="w"> </span><span class="n">p</span><span class="p">(</span><span class="n">n</span><span class="p">);</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="p">[</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">]</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">p</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">cin</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+<span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">;</span><span class="w">  </span><span class="c1">// parabola y = x^2 + bx + c becomes the line y' = bx + c</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="c1">// same x: only the highest point can ever be on top</span>
+<span class="w">    </span><span class="n">sort</span><span class="p">(</span><span class="n">p</span><span class="p">.</span><span class="n">begin</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">.</span><span class="n">end</span><span class="p">(),</span><span class="w"> </span><span class="p">[](</span><span class="n">P</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">P</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">a</span><span class="p">.</span><span class="n">y</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">b</span><span class="p">.</span><span class="n">y</span><span class="p">;</span>
+<span class="w">    </span><span class="p">});</span>
+
+<span class="w">    </span><span class="n">vector</span><span class="o">&lt;</span><span class="n">P</span><span class="o">&gt;</span><span class="w"> </span><span class="n">h</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">].</span><span class="n">x</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">].</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// upper hull, left to right: pop on left turns AND straight lines,</span>
+<span class="w">        </span><span class="c1">// so three points on one line count as one edge</span>
+<span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="n">cross</span><span class="p">(</span><span class="n">h</span><span class="p">[</span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">back</span><span class="p">(),</span><span class="w"> </span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">pop_back</span><span class="p">();</span>
+<span class="w">        </span><span class="n">h</span><span class="p">.</span><span class="n">push_back</span><span class="p">(</span><span class="n">p</span><span class="p">[</span><span class="n">i</span><span class="p">]);</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">h</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>On the first sample, <span class="arithmatex">\((-1,0), (0,2), (1,0)\)</span> become <span class="arithmatex">\((-1,-1), (0,2), (1,-1)\)</span>. The upper hull is all three points, a peak, so the answer is <span class="arithmatex">\(2\)</span>.</p>
+<h2 id="pitfalls">Pitfalls<a class="headerlink" href="#pitfalls" title="Permanent link">#</a></h2>
+<div class="admonition warning">
+<p class="admonition-title">The cross product needs 64 bits, and only just</p>
+<p>With coordinates up to <span class="arithmatex">\(10^9\)</span>, each difference is up to <span class="arithmatex">\(2 \cdot 10^9\)</span>, each product up to <span class="arithmatex">\(4 \cdot 10^{18}\)</span>, and their difference up to <span class="arithmatex">\(8 \cdot 10^{18}\)</span>. A <code>long long</code> holds about <span class="arithmatex">\(9.2 \cdot 10^{18}\)</span>, so it fits, with little room. An <code>int</code> overflows immediately. If coordinates can reach <span class="arithmatex">\(2 \cdot 10^9\)</span>, switch to <code>__int128</code> for the cross product.</p>
+</div>
+<ul>
+<li><strong>Duplicate points.</strong> With <code>&lt; 0</code>, two copies of a corner both stay and you print it twice. Remove duplicates first if the input allows them.</li>
+<li><strong>All points on one line.</strong> The hull is not a polygon. With <code>&lt; 0</code>, the code walks the line out and back and prints the inner points twice. Check for it if the problem does not rule it out.</li>
+<li><strong>Fewer than three points.</strong> Return them as they are; the loops above assume a real polygon.</li>
+<li><strong>Floating point.</strong> Never compute angles with <code>atan2</code> to sort or compare turns when the input is integer. The cross product is exact.</li>
+</ul>
+<h2 id="reference-cses-2195">Reference: CSES 2195<a class="headerlink" href="#reference-cses-2195" title="Permanent link">#</a></h2>
+<p><a href="https://cses.fi/problemset/task/2195">CSES 2195, Convex Hull</a> asks for <strong>every</strong> point on the boundary, in any order, with at most <span class="arithmatex">\(2 \cdot 10^5\)</span> distinct points, coordinates up to <span class="arithmatex">\(10^9\)</span> in absolute value, and a hull of positive area. That is exactly the setting of <code>convex_hull.cpp</code> above: pop on <code>&lt; 0</code>, no special cases, and every pitfall in the list is ruled out by the statement. It is the full solution as written.</p>
+<p>On the sample it prints <span class="arithmatex">\((2,1), (6,3), (4,4), (2,5)\)</span>, the same four points as the expected output (any order is accepted). It was checked against an <span class="arithmatex">\(O(n^3)\)</span> brute force on 2,000 random inputs full of collinear points, with no differences.</p>
+<h2 id="problems">Problems<a class="headerlink" href="#problems" title="Permanent link">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Problem</th>
+<th>Idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSES</td>
+<td><a href="https://cses.fi/problemset/task/2195">2195 Convex Hull</a></td>
+<td>The plain hull, collinear points included</td>
+</tr>
+<tr>
+<td>Kattis</td>
+<td><a href="https://open.kattis.com/problems/convexhull">convexhull</a></td>
+<td>Corners only, with duplicates and tiny cases</td>
+</tr>
+<tr>
+<td>Codeforces</td>
+<td><a href="https://codeforces.com/problemset/problem/166/B">166B Polygons</a></td>
+<td>B is strictly inside A exactly when no point of B lands on the hull of both</td>
+</tr>
+<tr>
+<td>Codeforces</td>
+<td><a href="https://codeforces.com/problemset/problem/1142/C">1142C U2</a></td>
+<td>Subtract <span class="arithmatex">\(x^2\)</span>, count upper hull edges</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../" class="md-footer__link md-footer__link--prev" aria-label="Previous: Geometry">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M7.78 12.53a.75.75 0 0 1-1.06 0L2.47 8.28a.75.75 0 0 1 0-1.06l4.25-4.25a.75.75 0 0 1 1.042.018.75.75 0 0 1 .018 1.042L4.81 7h7.44a.75.75 0 0 1 0 1.5H4.81l2.97 2.97a.75.75 0 0 1 0 1.06"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Geometry
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../../stl/" class="md-footer__link md-footer__link--next" aria-label="Next: Standard Library">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Standard Library
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M8.22 2.97a.75.75 0 0 1 1.06 0l4.25 4.25a.75.75 0 0 1 0 1.06l-4.25 4.25a.75.75 0 0 1-1.042-.018.75.75 0 0 1-.018-1.042l2.97-2.97H3.75a.75.75 0 0 1 0-1.5h7.44L8.22 4.03a.75.75 0 0 1 0-1.06"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Text CC BY-SA 4.0, Code MIT, © 2026 Wilbert Rohan Nadar
+    </div>
+  
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.indexes", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/katex.js?v=4"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/katex@0.16/dist/contrib/auto-render.min.js"></script>
+      
+    
+  </body>
+</html>
