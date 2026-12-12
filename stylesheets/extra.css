@@ -1938,3 +1938,13 @@ svg.i {
     align-self: stretch;
   }
 }
+
+/* KaTeX wraps display math in an inline span; make it a block so no empty lines appear around it */
+.md-typeset div.arithmatex > span {
+  display: block;
+}
+
+.md-typeset div.arithmatex {
+  margin: 18px 0 20px;
+  padding: 0;
+}
