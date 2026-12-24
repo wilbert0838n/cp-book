@@ -40,7 +40,7 @@ hooks:
 
 extra_css:
   - https://cdn.jsdelivr.net/npm/katex@0.16/dist/katex.min.css
-  - stylesheets/extra.css?v=4
+  - stylesheets/extra.css?v=5
 
 extra_javascript:
   - javascripts/katex.js?v=4
@@ -68,6 +68,9 @@ markdown_extensions:
 
 nav:
   - Home: index.md
+  - Techniques:
+      - techniques/index.md
+      - Binary Lifting: techniques/binary-lifting.md
   - Number Theory:
       - number-theory/index.md
       - Bertrand's Postulate: number-theory/bertrand-postulate.md
