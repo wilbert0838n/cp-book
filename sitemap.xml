@@ -2,50 +2,58 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/contributing/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/geometry/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/geometry/convex-hull/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/bertrand-postulate/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/gcd-shift-identity/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/number-theory/jacobsthal/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/randomized/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/randomized/random-guessing/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/stl/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
     </url>
     <url>
          <loc>https://wilbert0838n.github.io/cp-book/stl/priority-queue/</loc>
-         <lastmod>2026-12-12</lastmod>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://wilbert0838n.github.io/cp-book/techniques/</loc>
+         <lastmod>2026-12-24</lastmod>
+    </url>
+    <url>
+         <loc>https://wilbert0838n.github.io/cp-book/techniques/binary-lifting/</loc>
+         <lastmod>2026-12-24</lastmod>
     </url>
 </urlset>
